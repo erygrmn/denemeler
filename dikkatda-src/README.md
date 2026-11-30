@@ -27,6 +27,13 @@ CSS ve JS doğrudan `dikkatda/assets/` altında düzenlenir (`style.css`, `pages
 - Panel GitHub'a yazdığı için **yerelde çalışmadan önce `git pull` yapın**; aksi hâlde panelden yapılan değişiklikler ezilebilir.
 - Yerel deneme (GitHub'a bağlanmaz): `http://localhost:8090/admin/?demo`
 
+## cPanel yönetim paneli (/yonetim/)
+
+- Kaynak: `cms/` (PHP). Paket: `node dikkatda-src/package-cpanel.js` (ilk kurulum) veya `--code` (yalnızca kod; içeriğin üzerine yazmaz).
+- Özel veriler sunucuda `/home/<hesap>/dikkatda-cms-data/` klasöründe (web kökünün dışında).
+- Kullanıcılar MySQL'de: bağlantı bilgileri panelde değil, `dikkatda-cms-data/db-config.php` dosyasında
+  (örnek: `cms/db-config.ornek.php`). Değiştirmek için cPanel Dosya Yöneticisi ile bu dosyayı düzenleyin.
+
 ## Yayın öncesi yapılacaklar
 
 - `dikkatda/assets/js/main.js` → `FORM_ENDPOINT`: formların gönderileceği servis (şu an yalnızca başarı mesajı gösterir).

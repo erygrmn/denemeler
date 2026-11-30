@@ -243,11 +243,22 @@
   });
 
   /* ---------- Formlar (iletişim, teklif, başvuru) ----------
-     NOT: Sunucu tarafı henüz yok. Gerçek gönderim için FORM_ENDPOINT'e
-     form verisini POST eden bir servis (ör. PHP, Formspree, Netlify Forms) bağlayın. */
-  var FORM_ENDPOINT = null; // örn. "https://formspree.io/f/xxxx"
+     FORM_ENDPOINT: cPanel paketinde "/api/form.php" olarak ayarlanır (mesajlar yönetim paneline düşer).
+     null ise form yalnızca başarı mesajı gösterir (ör. GitHub Pages). */
+  var FORM_ENDPOINT = null;
+  var pageLoaded = Date.now();
+
+  // Spam botları için görünmez alan
+  document.querySelectorAll(".js-form").forEach(function (form) {
+    var hp = document.createElement("input");
+    hp.type = "text"; hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off";
+    hp.setAttribute("aria-hidden", "true");
+    hp.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    form.appendChild(hp);
+  });
 
   function sendForm(form) {
+    var btn = form.querySelector('[type="submit"]:not([hidden])');
     var done = function () {
       form.classList.add("sent");
       var ok = form.querySelector(".form-success");
@@ -255,9 +266,21 @@
       form.reset();
     };
     if (!FORM_ENDPOINT) { done(); return; }
-    fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
-      .catch(function () { alert("Form gönderilemedi. Lütfen info@dikkatda.com adresine yazın."); });
+    // Aynı adlı birden fazla alan (ör. seçilen hizmetler) virgülle birleştirilir
+    var fd = new FormData(), seen = {};
+    new FormData(form).forEach(function (v, k) {
+      if (v instanceof File) { if (v.size) fd.append(k, v); return; }
+      seen[k] = seen[k] != null ? seen[k] + ", " + v : v;
+    });
+    Object.keys(seen).forEach(function (k) { fd.append(k, seen[k]); });
+    fd.append("_t", String(Date.now() - pageLoaded));
+    fd.append("_page", location.pathname);
+    if (btn) btn.disabled = true;
+    fetch(FORM_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || ""); done(); })
+      .catch(function (e) { alert((e.message || "Form gönderilemedi.") + "\nSorun sürerse info@dikkatda.com adresine yazabilirsiniz."); })
+      .then(function () { if (btn) btn.disabled = false; });
   }
 
   document.querySelectorAll(".js-form").forEach(function (form) {
