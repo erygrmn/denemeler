@@ -1,3 +1,6 @@
 dikkatda-cpanel*.zip
 cms/yonetim/config.php
 cms/yonetim/_data/
+
+# MEDORA başvuru ve hasta fotoğrafları (asla commit edilmez)
+medora-private/

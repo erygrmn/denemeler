@@ -1,0 +1,19 @@
+{
+  "_note": "Tüm fiyatlar EUR. Örnek değerlerdir: gerçek klinik fiyatlarıyla güncelleyin. Admin panelinden düzenlenecek.",
+  "currency": "EUR",
+  "rangePct": 0.12,
+  "treatments": [
+    { "id": "hair",      "key": "t.hair",      "icon": "i-hair",  "from": 1900, "nights": [3, 4, 5],          "page": "treatments/hair-transplant/", "photo": "" },
+    { "id": "dental",    "key": "t.dental",    "icon": "i-tooth", "from": 2400, "nights": [5, 7, 10],         "page": "treatments/dental/",          "photo": "" },
+    { "id": "aesthetic", "key": "t.aesthetic", "icon": "i-face",  "from": 2900, "nights": [5, 7, 10],         "page": "treatments/aesthetic/",       "photo": "" },
+    { "id": "bariatric", "key": "t.bariatric", "icon": "i-scale", "from": 3500, "nights": [5, 7],             "page": "treatments/bariatric/",       "photo": "" },
+    { "id": "eye",       "key": "t.eye",       "icon": "i-eye",   "from": 1200, "nights": [3, 4],             "page": "treatments/eye/",             "photo": "" },
+    { "id": "ivf",       "key": "t.ivf",       "icon": "i-baby",  "from": 3200, "nights": [10, 14, 21],       "page": "treatments/ivf/",             "photo": "" },
+    { "id": "other",     "key": "t.other",     "icon": "i-plus",  "from": 450,  "nights": [2, 3, 5],          "page": "treatments/checkup/",         "photo": "" }
+  ],
+  "packages": {
+    "standard": { "hotelPerNight": 60,  "companionPerNight": 25, "transfer": 120, "interpreterPerDay": 0,   "extras": 0 },
+    "premium":  { "hotelPerNight": 110, "companionPerNight": 40, "transfer": 180, "interpreterPerDay": 60,  "extras": 90 },
+    "vip":      { "hotelPerNight": 260, "companionPerNight": 80, "transfer": 450, "interpreterPerDay": 100, "extras": 400 }
+  }
+}
